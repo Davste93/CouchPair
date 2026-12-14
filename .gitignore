@@ -1,0 +1,18 @@
+# Runtime material never belongs in the source tree.
+*.bin
+*.dll
+*.pdb
+*.exe
+*.zip
+*.log
+*.dmp
+*.sav
+*.acf
+**/Saved/
+**/Backups/
+**/ue4ss/
+**/Stage/
+**/Cache/
+dist/
+.DS_Store
+Thumbs.db
