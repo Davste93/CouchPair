@@ -2,7 +2,9 @@
 
 Two raccoons, two controllers, one Windows PC. CouchPair adds horizontal split-screen to **Play Solo**. It uses one running Steam copy of Dumpster Gang, one shared save and two cameras. This unofficial mod is an experimental alpha.
 
-![Two players in the house mission. The top raccoon can eat food while the bottom raccoon can enter the burrow.](docs/split-screen.jpg)
+[**Download the Windows alpha**](https://github.com/Davste93/CouchPair/releases/tag/v0.1.0-alpha) · [Setup](#play) · [Exit and restore](#quit-and-restore) · [Known limits](#what-has-been-tested)
+
+![Two raccoons approach opposite sides of the garden in Welcome to the Gang.](docs/garden.jpg)
 
 **Solo only.** Stay out of Play With Friends while CouchPair is active. The launcher temporarily loads a third-party mod framework into the game. It does not disable multiplayer in the menus. Back up important saves before testing.
 
@@ -15,7 +17,7 @@ Two raccoons, two controllers, one Windows PC. CouchPair adds horizontal split-s
 
 ## Play
 
-1. Download **CouchPair-v0.1.0-alpha.zip** from [Releases](https://github.com/Davste93/CouchPair/releases), check the published SHA-256 and extract the whole folder somewhere outside Steam. Review the scripts before running them. If Windows marks the download as blocked, check its source and signature information before using the ZIP's **Properties → Unblock** option and extracting again. The launcher scripts are unsigned. No administrator access is requested.
+1. Download [**CouchPair-v0.1.0-alpha.zip**](https://github.com/Davste93/CouchPair/releases/download/v0.1.0-alpha/CouchPair-v0.1.0-alpha.zip) from [Releases](https://github.com/Davste93/CouchPair/releases/tag/v0.1.0-alpha), check the published SHA-256 and extract the whole folder somewhere outside Steam. Review the scripts before running them. If Windows marks the download as blocked, confirm the checksum before using the ZIP's **Properties → Unblock** option and extracting again. The launcher scripts are unsigned. No administrator access is requested.
 2. Connect both controllers and open Steam. Double-click **Play Solo Split Screen.cmd**. Keep the launcher window open. On first use, approve the download of [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0). The launcher checks the ZIP's SHA-256 before extraction.
 3. Choose **Start Game → Play Solo**. Press **A** or **Space** to leave the burrow. Walk a few steps away.
 4. Hold **Ctrl** and tap **Y** once. Wait several seconds for the view to split. Press **A** on the second controller to emerge. Try moving in opposite directions to check the controller order.
@@ -31,6 +33,13 @@ Two raccoons, two controllers, one Windows PC. CouchPair adds horizontal split-s
 | Ctrl+Y | Add player two, or reconnect the reader when split |
 | Ctrl+U | Remove the tracked second player in the original lobby |
 | Ctrl+F8 | Write player diagnostics to the local UE4SS log |
+
+## In the game
+
+| [Two views of the courtyard](docs/courtyard.jpg) | [Separate interaction prompts](docs/split-screen.jpg) |
+| --- | --- |
+| ![One raccoon faces the house while the other looks toward the fence](docs/courtyard.jpg) | ![The top raccoon can eat food while the bottom raccoon can enter the burrow](docs/split-screen.jpg) |
+| Both players contribute to the same To Do list. | Each player sees their action in their own half. |
 
 ## Quit and restore
 
@@ -50,6 +59,8 @@ The launcher backs up existing `SaveGames` and `Config` directories from `%LOCAL
 
 ## What has been tested
 
+On Windows 10, the public launcher found the Steam library, backed up the save, started the game and cleaned up after exit. A separate copy with a temporary test script drove both raccoons through **Welcome to the Gang** using simulated input. The garden and courtyard screenshots are from that mission. The automation script is excluded from the release.
+
 In the original Windows setup, the two views, independent movement with simulated pad input, item handling, shared objective updates, interaction prompts and rescues worked in real missions. The controller reader detected two real Xbox pads. Independent play on two physical pads and a full mission win remain unverified. A prior automated run froze during a route to the mower. Its cause is unknown. Status messages can still appear in the lower view and some prompts show keyboard icons.
 
 ## How it works
@@ -60,4 +71,4 @@ The release contains the launcher and mod source. Obtain the game and UE4SS sepa
 
 ### Checks for contributors
 
-`CouchPair.ps1 -Mode Check` detects the local install and compiles the reader without launching or installing anything. In a fresh PowerShell process, run `./tests/Session.ps1 -Archive <path-to-UE4SS_v4.0.0.zip>` for isolated tests against a temporary Steam library. Close the game first.
+`CouchPair.ps1 -Mode Check` detects the local install and compiles the reader without launching or installing anything. In a fresh PowerShell process, run `./tests/Session.ps1 -Archive <path-to-UE4SS_v4.0.0.zip>` for isolated tests against a temporary Steam library. Close the game first. Run `lua tests/LocalPlayers.lua` with Lua 5.4 from the repository root to exercise input routing, standalone checks, HUD behavior and restoration using simulated game objects.
