@@ -2,7 +2,7 @@
 
 Two raccoons, two controllers, one Windows PC. CouchPair adds horizontal split-screen to **Play Solo**. It uses one running Steam copy of Dumpster Gang, one shared save and two cameras. This unofficial mod is an experimental alpha.
 
-[**Download the Windows alpha**](https://github.com/Davste93/CouchPair/releases/tag/v0.1.0-alpha) · [Setup](#play) · [Exit and restore](#quit-and-restore) · [Known limits](#what-has-been-tested)
+[**Download the Windows alpha · v0.1.1-alpha**](https://github.com/Davste93/CouchPair/releases/download/v0.1.1-alpha/CouchPair-v0.1.1-alpha.zip) · [Release notes](https://github.com/Davste93/CouchPair/releases/tag/v0.1.1-alpha) · [Setup](#play) · [Exit and restore](#quit-and-restore) · [Known limits](#what-has-been-tested)
 
 ![Two raccoons approach opposite sides of the garden in Welcome to the Gang.](docs/garden.jpg)
 
@@ -17,9 +17,11 @@ Two raccoons, two controllers, one Windows PC. CouchPair adds horizontal split-s
 
 ## Play
 
-**Testing the latest changes.** The HUD and results changes are on `main`. To try them, clone the repository or download and extract the [main branch ZIP](https://github.com/Davste93/CouchPair/archive/refs/heads/main.zip) outside Steam. Review the scripts, then start at step 2. The v0.1.0-alpha release in step 1 still uses the original HUD and lobby-only removal shortcut.
+**New in v0.1.1-alpha.** Each player gets a separate stamina meter. The shared To Do list and Challenges panel use opposite halves of the screen. After a win, CouchPair attempts to return control to player one. This last change has only been tested in simulation.
 
-1. Download [**CouchPair-v0.1.0-alpha.zip**](https://github.com/Davste93/CouchPair/releases/download/v0.1.0-alpha/CouchPair-v0.1.0-alpha.zip) from [Releases](https://github.com/Davste93/CouchPair/releases/tag/v0.1.0-alpha), check the published SHA-256 and extract the whole folder somewhere outside Steam. Review the scripts before running them. If Windows marks the download as blocked, confirm the checksum before using the ZIP's **Properties → Unblock** option and extracting again. The launcher scripts are unsigned. No administrator access is requested.
+**Upgrading from v0.1.0-alpha?** Close the game and let the old launcher finish cleanup. Extract the new ZIP into a fresh folder and use the launcher in that folder.
+
+1. Download [**CouchPair-v0.1.1-alpha.zip**](https://github.com/Davste93/CouchPair/releases/download/v0.1.1-alpha/CouchPair-v0.1.1-alpha.zip) and its [SHA-256 checksum](https://github.com/Davste93/CouchPair/releases/download/v0.1.1-alpha/CouchPair-v0.1.1-alpha.zip.sha256). In PowerShell, run `Get-FileHash .\CouchPair-v0.1.1-alpha.zip -Algorithm SHA256` from the download folder and compare the hash with the checksum file. If they match, use **Properties → Unblock** on the ZIP if Windows offers it. Extract the entire folder outside Steam. Review the scripts before running them. The launcher scripts are unsigned. No administrator access is requested.
 2. Connect both controllers and open Steam. Double-click **Play Solo Split Screen.cmd**. Keep the launcher window open. On first use, approve the download of [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0). The launcher checks the ZIP's SHA-256 before extraction.
 3. Choose **Start Game → Play Solo**. Press **A** or **Space** to leave the burrow. Walk a few steps away.
 4. Hold **Ctrl** and tap **Y** once. Wait several seconds for the view to split. Press **A** on the second controller to emerge. Try moving in opposite directions to check the controller order.
@@ -67,7 +69,7 @@ On Windows 10, the public launcher found the Steam library, backed up the save, 
 
 In the original Windows setup, the two views, independent movement with simulated pad input, item handling, shared objective updates, interaction prompts and rescues worked in real missions. The controller reader detected two real Xbox pads. Independent play on two physical pads and a full mission win remain unverified. A prior automated run froze during a route to the mower. Its cause is unknown. Some prompts show keyboard icons. The first release could show overlapping tasks after a completion, put a player's hat and rescue messages in the other view and route A to a spectator during results.
 
-The version on `main` follows each controller, character and HUD to find the widgets for that player. It keeps menus full size, selects one task list as rows change and shows the clock and Challenges on the opposite half. The game can still create widgets outside those references or position artwork with fixed offsets. The Lua tests simulate an Office task rotating out, player-specific messages, map travel and focus on a delayed Continue button.
+CouchPair v0.1.1-alpha follows each controller, character and HUD to find the widgets for that player. It keeps menus full size, selects one task list as rows change and shows the clock and Challenges on the opposite half. The game can still create widgets outside those references or position artwork with fixed offsets. The Lua tests simulate an Office task rotating out, player-specific messages, map travel and focus on a delayed Continue button.
 
 The game can give both HUDs to player one. CouchPair verifies that each controller has a distinct HUD and corrects the owner of P2's HUD and its embedded widgets. The stamina wheel also remembers a raccoon when it starts. If P2's wheel still points to P1, CouchPair directs it to P2's raccoon. The game continues to calculate stamina. This change leaves camera effects and markers in the game world alone. In a visible House test with simulated controller input, each player sprinted separately. The active player’s stamina bar showed 64% while the other stayed full in both directions.
 
@@ -77,7 +79,7 @@ A visible House run showed one task list, one separate clock and Challenges pane
 
 In a House rescue test, the script positioned P1 by the lock after the Exterminator walked away. **Free Raccoons** and its progress bar appeared in the upper view while P2 saw **Awaiting Rescue** below. The game registered the rescue and opened the door. P2 walking out independently remains unverified.
 
-**Known HUD issues on `main`.** P1’s knockout timer can cross the split, and P2’s timer can be cut off at the bottom. In the hideout, Next Mission can cover the hat description. The rescue feed can show the same name for both players.
+**Known HUD issues in v0.1.1-alpha.** P1’s knockout timer can cross the split, and P2’s timer can be cut off at the bottom. In the hideout, Next Mission can cover the hat description. The rescue feed can show the same name for both players.
 
 When both raccoons were caught, the test script activated the game's **No** button on **Retry Mission** and both returned to the hideout. The successful mission screen is different. Automatic removal and refocusing after a win have only been exercised in Lua simulations. Two physical pads still need testing on that screen.
 
