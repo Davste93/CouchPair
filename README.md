@@ -17,11 +17,14 @@ Two raccoons, two controllers, one Windows PC. CouchPair adds horizontal split-s
 
 ## Play
 
+**Testing the latest changes.** The HUD and results changes are on `main`. To try them, clone the repository or download and extract the [main branch ZIP](https://github.com/Davste93/CouchPair/archive/refs/heads/main.zip) outside Steam. Review the scripts, then start at step 2. The v0.1.0-alpha release in step 1 still uses the original HUD and lobby-only removal shortcut.
+
 1. Download [**CouchPair-v0.1.0-alpha.zip**](https://github.com/Davste93/CouchPair/releases/download/v0.1.0-alpha/CouchPair-v0.1.0-alpha.zip) from [Releases](https://github.com/Davste93/CouchPair/releases/tag/v0.1.0-alpha), check the published SHA-256 and extract the whole folder somewhere outside Steam. Review the scripts before running them. If Windows marks the download as blocked, confirm the checksum before using the ZIP's **Properties → Unblock** option and extracting again. The launcher scripts are unsigned. No administrator access is requested.
 2. Connect both controllers and open Steam. Double-click **Play Solo Split Screen.cmd**. Keep the launcher window open. On first use, approve the download of [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0). The launcher checks the ZIP's SHA-256 before extraction.
 3. Choose **Start Game → Play Solo**. Press **A** or **Space** to leave the burrow. Walk a few steps away.
 4. Hold **Ctrl** and tap **Y** once. Wait several seconds for the view to split. Press **A** on the second controller to emerge. Try moving in opposite directions to check the controller order.
 5. Pick a mission at the board. Take both raccoons to the burrow and press **X** on each controller. After loading, press **A** on both. Both can use the same burrow.
+6. On the results screen, wait for the view to return to one player. Try **A** on controller one or click the visible **Next** or **Continue** button. CouchPair does not choose a result or skip rewards. Back in the hideout, press **Ctrl+Y** to rejoin if necessary. A failed mission uses a separate **Retry Mission** dialog and can leave both players joined.
 
 | Control | Action |
 | --- | --- |
@@ -31,7 +34,7 @@ Two raccoons, two controllers, one Windows PC. CouchPair adds horizontal split-s
 | RT / LT | Pick up / sprint |
 | Y | Bark |
 | Ctrl+Y | Add player two, or reconnect the reader when split |
-| Ctrl+U | Remove the tracked second player in the original lobby |
+| Ctrl+U | Return to one player, including after a map change. On solo results, retry button focus |
 | Ctrl+F8 | Write player diagnostics to the local UE4SS log |
 
 ## In the game
@@ -53,6 +56,7 @@ The launcher backs up existing `SaveGames` and `Config` directories from `%LOCAL
 
 - **No split.** Focus the game, unpause, exit the burrow, wait a few seconds and try Ctrl+Y again.
 - **Both controllers move the same raccoon.** Check that both pads are awake, the game has focus and the launcher is still running. Tap Ctrl+Y with both views visible. If needed, exit completely and start again.
+- **Results stuck.** Wait for the results animation to finish. Press **Ctrl+U** once, then try the first controller or click the visible button with the mouse. Save **Ctrl+Y** for the hideout. Do not remove a player to fix an ordinary capture or rescue.
 - **Wrong build or a pending update.** Do not edit the build check. This alpha uses game-specific input events and HUD widgets.
 - **Download unavailable.** You can save the official `UE4SS_v4.0.0.zip` at `%LOCALAPPDATA%\CouchPair\Cache\UE4SS_v4.0.0.zip`. Its expected SHA-256 is `251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45`. A mismatched archive is refused.
 - [Report an issue](https://github.com/Davste93/CouchPair/issues) with your game build, controller models, mission and what each player did. Omit personal paths, account details and save files.
@@ -61,7 +65,21 @@ The launcher backs up existing `SaveGames` and `Config` directories from `%LOCAL
 
 On Windows 10, the public launcher found the Steam library, backed up the save, started the game and cleaned up after exit. A separate copy with a temporary test script drove both raccoons through **Welcome to the Gang** using simulated input. The garden and courtyard screenshots are from that mission. The automation script is excluded from the release.
 
-In the original Windows setup, the two views, independent movement with simulated pad input, item handling, shared objective updates, interaction prompts and rescues worked in real missions. The controller reader detected two real Xbox pads. Independent play on two physical pads and a full mission win remain unverified. A prior automated run froze during a route to the mower. Its cause is unknown. Status messages can still appear in the lower view and some prompts show keyboard icons.
+In the original Windows setup, the two views, independent movement with simulated pad input, item handling, shared objective updates, interaction prompts and rescues worked in real missions. The controller reader detected two real Xbox pads. Independent play on two physical pads and a full mission win remain unverified. A prior automated run froze during a route to the mower. Its cause is unknown. Some prompts show keyboard icons. The first release could show overlapping tasks after a completion, put a player's hat and rescue messages in the other view and route A to a spectator during results.
+
+The version on `main` follows each controller, character and HUD to find the widgets for that player. It keeps menus full size, selects one task list as rows change and shows the clock and Challenges on the opposite half. The game can still create widgets outside those references or position artwork with fixed offsets. The Lua tests simulate an Office task rotating out, player-specific messages, map travel and focus on a delayed Continue button.
+
+The game can give both HUDs to player one. CouchPair verifies that each controller has a distinct HUD and corrects the owner of P2's HUD and its embedded widgets. The stamina wheel also remembers a raccoon when it starts. If P2's wheel still points to P1, CouchPair directs it to P2's raccoon. The game continues to calculate stamina. This change leaves camera effects and markers in the game world alone. In a visible House test with simulated controller input, each player sprinted separately. The active player’s stamina bar showed 64% while the other stayed full in both directions.
+
+On build 27175098, choosing **Play Solo** with two local players in the hideout gave us the six-task House mission, including **Steal a lawn mower**. In an offscreen test, a script positioned the raccoons at the shed. Simulated controller input made one raccoon lift the mower and receive the heavy-item prompt. Both then held and moved the same mower. Delivery and a full mission win remain unverified. One earlier attempt crashed during diagnostics. The cause is unknown.
+
+A visible House run showed one task list, one separate clock and Challenges panel and the captured player's rescue prompt in the lower view. On two visible runs, a test script placed the raccoons by the plants and sent simulated inputs. **Wreck the garden** reached 100% and the task list dropped from six rows to five. Both players saw the shared completion notice. The Office case where one objective replaces another is covered by simulation.
+
+In a House rescue test, the script positioned P1 by the lock after the Exterminator walked away. **Free Raccoons** and its progress bar appeared in the upper view while P2 saw **Awaiting Rescue** below. The game registered the rescue and opened the door. P2 walking out independently remains unverified.
+
+**Known HUD issues on `main`.** P1’s knockout timer can cross the split, and P2’s timer can be cut off at the bottom. In the hideout, Next Mission can cover the hat description. The rescue feed can show the same name for both players.
+
+When both raccoons were caught, the test script activated the game's **No** button on **Retry Mission** and both returned to the hideout. The successful mission screen is different. Automatic removal and refocusing after a win have only been exercised in Lua simulations. Two physical pads still need testing on that screen.
 
 ## How it works
 
